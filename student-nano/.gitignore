@@ -1,0 +1,5 @@
+build/
+sdkconfig
+sdkconfig.old
+main/student_weights.h
+__pycache__/

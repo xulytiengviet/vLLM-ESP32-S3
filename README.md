@@ -210,3 +210,6 @@ idf.py -p COM5 flash monitor
 - **Author**: Dustin Nguyen
 - **Role**: 3rd-year Undergraduate Student in Robotics & AI
 - **Email**: [dustinoki.dev@gmail.com](mailto:dustinoki.dev@gmail.com)
+
+## Student Nano (Vietnamese Tiny Language Processor)
+[Experimental Student-396K ESP32-S3 port](student-nano/README.md): Base27+, 256 context, ternary weights, INT4 KV, local WiFi chat; original firmware retained. Hardware throughput and memory validation pending. Bring authorized local weights.

@@ -190,3 +190,6 @@ idf.py -p COM5 flash monitor
 - **Tác giả**: Dustin Nguyen
 - **Vai trò**: Sinh viên năm 3 ngành Robotics & AI
 - **Email**: [dustinoki.dev@gmail.com](mailto:dustinoki.dev@gmail.com)
+
+## Student Nano — VTLP tiếng Việt (port thử nghiệm)
+[Xem firmware và hướng dẫn](student-nano/README.md). Student-396K Base27+, context 256, Trit + INT4 KV-cache, WiFi local, 0 PSRAM theo cấu hình. Tốc độ và SRAM thực tế chưa được xác minh trên board; số đo model tiếng Anh ở trên không áp dụng cho Student. Không công khai checkpoint hoặc converter.

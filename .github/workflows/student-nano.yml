@@ -1,0 +1,30 @@
+name: Student Nano no-PSRAM build
+on:
+  push:
+    paths: ['student-nano/**', '.github/workflows/student-nano.yml', 'firmware/main/web/wifi_ap.*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python student-nano/tools/export_weights.py --fixture
+      - run: g++ -O2 -std=c++17 -Wall -Wextra -Werror -Istudent-nano/main student-nano/main/nano.cpp student-nano/tests/smoke.cpp -o /tmp/nano && /tmp/nano
+  esp32s3:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.4.2
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install numpy
+      - run: python student-nano/tools/export_weights.py --fixture
+      - run: idf.py -C student-nano set-target esp32s3
+      - run: idf.py -C student-nano build
+      - run: idf.py -C student-nano size
+      - run: '! grep -q "^CONFIG_SPIRAM=y" student-nano/sdkconfig'
