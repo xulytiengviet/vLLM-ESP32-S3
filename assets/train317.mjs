@@ -1,0 +1,1 @@
+const b=document.getElementById('copy317');b?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd317').textContent);b.textContent='Đã sao chép'}catch{b.textContent='Chọn và sao chép thủ công'}});

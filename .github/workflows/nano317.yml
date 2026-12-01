@@ -1,0 +1,24 @@
+name: Nano317 host research
+on:
+  push:
+    paths: ['training/**', '.github/workflows/nano317.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6
+      - run: python training/test_nano317.py
+      - run: python training/nano317.py --steps 2 --qat-steps 2 --out /tmp/nano317
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nano317-literal-smoke
+          path: /tmp/nano317/report.json
