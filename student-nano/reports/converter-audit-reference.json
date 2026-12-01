@@ -1,0 +1,14 @@
+{
+  "version": "5.0.0-audit-safe",
+  "baseRows": 758,
+  "totalPatchEntries": 336,
+  "ambiguityGroups": 56,
+  "criticalCollisionGroups": 5,
+  "silentReverseOverwrite": 0,
+  "selfTest": {
+    "ok": true,
+    "tests": 23,
+    "failures": []
+  },
+  "scope": "user-supplied private converter; built-in self-test on host; no converter bytes or derived dictionary distributed; not independent accuracy or MCU validation"
+}

@@ -213,3 +213,6 @@ idf.py -p COM5 flash monitor
 
 ## Student Nano (Vietnamese Tiny Language Processor)
 [Experimental Student-396K ESP32-S3 port](student-nano/README.md): Base27+, 256 context, ternary weights, INT4 KV, local WiFi chat; original firmware retained. Hardware throughput and memory validation pending. Bring authorized local weights.
+
+## Student Nano — Website
+https://xulytiengviet.github.io/vLLM-ESP32-S3/ — Vietnamese project site, feature and application overview, browser-only token input preview, actual board Web Chat instructions, CI evidence and private converter audit summary. Public preview is not device inference. Firmware fixture CI passed (46545087541); board performance pending.

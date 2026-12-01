@@ -193,3 +193,6 @@ idf.py -p COM5 flash monitor
 
 ## Student Nano — VTLP tiếng Việt (port thử nghiệm)
 [Xem firmware và hướng dẫn](student-nano/README.md). Student-396K Base27+, context 256, Trit + INT4 KV-cache, WiFi local, 0 PSRAM theo cấu hình. Tốc độ và SRAM thực tế chưa được xác minh trên board; số đo model tiếng Anh ở trên không áp dụng cho Student. Không công khai checkpoint hoặc converter.
+
+## Student Nano — Website
+https://xulytiengviet.github.io/vLLM-ESP32-S3/ — Vietnamese project site, feature and application overview, browser-only token input preview, actual board Web Chat instructions, CI evidence and private converter audit summary. Public preview is not device inference. Firmware fixture CI passed (46545087541); board performance pending.
