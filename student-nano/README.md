@@ -24,3 +24,6 @@ Kết nối AP rồi chạy python student-nano/tools/bench_device.py --runs 20 
 
 ## Lộ trình
 Tích hợp router CVNSS4.0, chuẩn hóa dấu/typo, bảo vệ literal và B27-G2P qua bảng dữ liệu được cấp quyền. Bypass neural cho mã đã xác nhận; G2P là âm vị, không phải waveform. Student v0.2 còn dưới baseline tần suất ở diagnostic; không tự sửa hồ sơ. Xem https://github.com/xulytiengviet/Student và https://xulytiengviet.github.io/Student/ .
+
+## Kiểm tra số học trên máy chủ với checkpoint thật
+[host-check.json](reports/host-check.json): repack trit5 → 2-bit 100% đúng giá trị trit, payload 297.664 B (~290,69 KiB). Mô phỏng PyTorch KV INT4 trên ID ngẫu nhiên seed 42, top-1 đồng thuận với mô hình Trit full attention lần lượt 87,5%, 100%, 99,22%, 100% ở 8/32/128/256 token. Không phải kiểm thử C++ hoặc accuracy tiếng Việt hay tốc độ MCU. Cần test chất lượng thực tế và phần cứng.

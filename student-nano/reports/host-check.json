@@ -1,0 +1,33 @@
+{
+  "checkpoint_sha256": "5e04f22e1b5d55c25ce5237eac42e75a8d86c7c600433c196aab88f51a092290",
+  "parameters": 396960,
+  "repacked_weight_payload_bytes": 297664,
+  "repack_exact": true,
+  "protocol": "PyTorch incremental INT4 cache emulation vs packed Trit full attention; seeded random token IDs, not Vietnamese quality or C++/MCU speed",
+  "results": [
+    {
+      "context": 8,
+      "top1_agreement": 0.875,
+      "mean_abs_logit_error": 0.025607358664274216,
+      "max_abs_logit_error": 0.1410384178161621
+    },
+    {
+      "context": 32,
+      "top1_agreement": 1,
+      "mean_abs_logit_error": 0.02369762398302555,
+      "max_abs_logit_error": 0.1717347800731659
+    },
+    {
+      "context": 128,
+      "top1_agreement": 0.9921875,
+      "mean_abs_logit_error": 0.01976805180311203,
+      "max_abs_logit_error": 0.15304350852966309
+    },
+    {
+      "context": 256,
+      "top1_agreement": 1,
+      "mean_abs_logit_error": 0.009107249788939953,
+      "max_abs_logit_error": 0.16799259185791016
+    }
+  ]
+}
