@@ -22,9 +22,13 @@ jobs:
     container: espressif/idf:v5.4.2
     steps:
       - uses: actions/checkout@v4
-      - run: python -m pip install numpy
-      - run: python student-nano/tools/export_weights.py --fixture
-      - run: idf.py -C student-nano set-target esp32s3
-      - run: idf.py -C student-nano build
-      - run: idf.py -C student-nano size
-      - run: '! grep -q "^CONFIG_SPIRAM=y" student-nano/sdkconfig'
+      - name: Activate ESP-IDF and build fixture firmware
+        shell: bash
+        run: |
+          . /opt/esp/idf/export.sh
+          python -m pip install numpy
+          python student-nano/tools/export_weights.py --fixture
+          idf.py -C student-nano set-target esp32s3
+          idf.py -C student-nano build
+          idf.py -C student-nano size
+          if grep -q '^CONFIG_SPIRAM=y' student-nano/sdkconfig; then exit 1; fi
