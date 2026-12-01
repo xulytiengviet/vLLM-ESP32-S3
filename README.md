@@ -216,3 +216,6 @@ idf.py -p COM5 flash monitor
 
 ## Student Nano — Website
 https://xulytiengviet.github.io/vLLM-ESP32-S3/ — Vietnamese project site, feature and application overview, browser-only token input preview, actual board Web Chat instructions, CI evidence and private converter audit summary. Public preview is not device inference. Firmware fixture CI passed (46545087541); board performance pending.
+
+## Demo Lab
+https://xulytiengviet.github.io/vLLM-ESP32-S3/#demo — browser-only curated accent/spelling candidates, four documented G2P example codes, allowlisted virtual LED IR with confirmation, Base27/Trit round-trip with CRC32, and SRAM/latency calculator. No model weights, converter, hardware calls or fake inference. Actual board inference remains available via local WiFi Web Chat. Tests: `node tests/demo.mjs`.

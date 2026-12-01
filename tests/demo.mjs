@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {toTrits,fromTrits,crc32,runCase,budget} from '../assets/demo.mjs';
+for(let i=0;i<27;i++)assert.equal(fromTrits(toTrits(i)),i);
+assert.equal(crc32(new TextEncoder().encode('123456789')),'cbf43926');
+assert.equal(runCase('accent','toi muon mua ca').candidates.length,2);
+assert.equal(runCase('accent','unknown').status,'abstain');
+assert.equal(runCase('spell','nghiên cưu AI').candidates[0],'nghiên cứu AI');
+assert.equal(runCase('g2p','toiy xyz').status,'needs_review');
+assert.equal(runCase('g2p','toiy iwy tizb vidf').status,'lookup_ok');
+assert.deepEqual(runCase('iot','bật đèn').ir,{op:'set_led',value:true});
+assert.equal(runCase('iot','bật quạt').status,'abstain');
+assert.equal(runCase('wire','toiy iwy').received,'toiy iwy');
+assert.throws(()=>runCase('wire','AI'));
+assert.equal(budget(256,4,12,32).kv,106496);
+assert.equal(budget(256,4,12,32).neural,112380);
+assert.equal(budget(256,32,12,32).kv,786432);
+assert.ok(budget(256,32,12,32).remaining<0);
+console.log('Demo Lab: Base27 exhaustive, CRC32 known vector, abstention, virtual IR, memory formulas passed');
