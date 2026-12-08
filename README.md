@@ -219,3 +219,11 @@ https://xulytiengviet.github.io/vLLM-ESP32-S3/ — Vietnamese project site, feat
 
 ## Demo Lab
 https://xulytiengviet.github.io/vLLM-ESP32-S3/#demo — browser-only curated accent/spelling candidates, four documented G2P example codes, allowlisted virtual LED IR with confirmation, Base27/Trit round-trip with CRC32, and SRAM/latency calculator. No model weights, converter, hardware calls or fake inference. Actual board inference remains available via local WiFi Web Chat. Tests: `node tests/demo.mjs`.
+
+## CVNSS4.0 shared technology library
+
+**Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI.**
+
+Target-specific edge inference; token IDs, weight packing, RAM and benchmark evidence remain device/model specific.
+
+[Shared registry v1.0.0](https://github.com/xulytiengviet/TinyKk/blob/21393cf5435bbe5a340debefdc346013461a3cfa/specs/shared-library.v1.json) · [Integration guide](https://github.com/xulytiengviet/TinyKk/blob/main/docs/SHARED-LIBRARY.md). Registry membership is not runtime compatibility certification; preserve upstream licenses and existing ABIs.
